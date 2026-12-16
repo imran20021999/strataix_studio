@@ -22,6 +22,18 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-16 19:30 IST — Git repository created and pushed
+- **Type:** chore
+- **Summary:** The project was not under version control. Ran `git init -b main`, committed everything
+  as one commit (`77cd611`, 325 files) and pushed to the public repo
+  `github.com/imran20021999/strataix_studio`. `.gitignore` now keeps a `.env.example` template
+  (`!.env.example`); `.env`, `backups/`, `.venv/`, `.deploy/` and `settings.local.json` stay ignored.
+- **Files:** `.gitignore`, `journal.md`
+- **Verification:** staged files scanned for key and token patterns (none found); `git push` created
+  `origin/main`. This entry itself is not yet committed.
+
+---
+
 ## 2026-12-16 18:45 IST — Milestone 10 deployed and checked
 - **Type:** deploy
 - **Summary:** `npm run deploy:all` (migration 0012 ran in `migrate`; api 2, worker 2, web rebuilt), then
