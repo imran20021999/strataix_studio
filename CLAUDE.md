@@ -11,7 +11,7 @@ and searched during live runs).
 
 ## Build specification
 `doc/spec.md` is the v1 target. The existing app is being **adapted** to it, one milestone at a
-time (1 skeleton, 2 tenants, 3 connections, 4 flow engine, 5 run queue, 6 run events 7 canvas and run screens, 8 hardening and deployment, 9 the public landing page and 10 roles and invites are built). The spec's `flows` table is
+time (1 skeleton, 2 tenants, 3 connections, 4 flow engine, 5 run queue, 6 run events 7 canvas and run screens, 8 hardening and deployment, 9 the public landing page, 10 roles and invites and 11 account and workspace settings are built). The spec's `flows` table is
 the existing `workflows` table. Deliberate differences: `backend/`/`frontend/` layout,
 plain CSS, pip, Python 3.13, and the agent features the spec does not mention are kept.
 

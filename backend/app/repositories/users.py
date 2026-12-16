@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text, update
 from sqlalchemy.orm import Session
 
 from ..models import Tenant, User
@@ -33,3 +33,15 @@ def create(db: Session, user: User) -> User:
 
 def tenant_name(db: Session, tenant_id: UUID) -> str:
     return db.scalar(select(Tenant.name).where(Tenant.id == tenant_id)) or ""
+
+
+def rename_tenant(db: Session, tenant_id: UUID, name: str) -> None:
+    db.execute(update(Tenant).where(Tenant.id == tenant_id).values(name=name))
+
+
+def max_concurrent_runs(db: Session, tenant_id: UUID) -> int:
+    return db.scalar(select(Tenant.max_concurrent_runs).where(Tenant.id == tenant_id)) or 0
+
+
+def count_users(db: Session) -> int:
+    return db.scalar(select(func.count()).select_from(User)) or 0

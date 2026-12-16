@@ -13,7 +13,12 @@ from .errors import error_body
 logger = logging.getLogger(__name__)
 
 WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
-AUTH_PATHS = {"/api/auth/login", "/api/auth/signup"}
+AUTH_PATHS = {
+    "/api/auth/login",
+    "/api/auth/signup",
+    "/api/account/password",
+    "/api/account/sessions/revoke-others",
+}
 WINDOW_SECONDS = 60
 GLOBAL_LIMIT = 120
 AUTH_LIMIT = 10

@@ -7,6 +7,14 @@ export type User = {
   workspaceName: string
 }
 
+export type Workspace = {
+  name: string
+  maxConcurrentRuns: number
+  memberCount: number
+  limits: { steps: number; seconds: number; tokens: number }
+}
+export type WorkspaceEnvelope = { workspace: Workspace }
+
 export type Member = { id: string; email: string; role: Role; createdAt: string }
 export type MemberList = { members: Member[] }
 

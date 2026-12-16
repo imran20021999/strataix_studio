@@ -12,6 +12,7 @@ import AgentsPage from './pages/studio/AgentsPage'
 import ConnectionsPage from './pages/studio/ConnectionsPage'
 import MembersPage from './pages/studio/MembersPage'
 import OverviewPage from './pages/studio/OverviewPage'
+import SettingsPage from './pages/studio/SettingsPage'
 import StudioLayout from './pages/studio/StudioLayout'
 import ToolEditorPage from './pages/studio/ToolEditorPage'
 import ToolsPage from './pages/studio/ToolsPage'
@@ -50,6 +51,7 @@ export const router = createBrowserRouter([
           { path: 'tools', element: <ToolsPage /> },
           { path: 'tools/:id', element: <ToolEditorPage /> },
           { path: 'connections', element: <ConnectionsPage /> },
+          { path: 'settings', element: <SettingsPage /> },
           {
             element: <RequireOwner />,
             children: [{ path: 'members', element: <MembersPage /> }],

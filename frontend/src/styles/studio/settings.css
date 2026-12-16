@@ -1,0 +1,31 @@
+.settings-form {
+  display: grid;
+  gap: var(--sx-space-4);
+  max-width: 420px;
+}
+
+.settings-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--sx-space-2) var(--sx-space-6);
+  margin: 0 0 var(--sx-space-4);
+}
+
+.settings-facts dt {
+  color: var(--sx-faint);
+  font-family: var(--sx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-ok {
+  margin: 0;
+  color: var(--sx-ok);
+  font-size: 13px;
+}

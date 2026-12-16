@@ -21,6 +21,7 @@ from .error_handlers import (
 from .errors import ApiError
 from .middleware import OriginMiddleware, RateLimitMiddleware, SecurityHeadersMiddleware
 from .routes import (
+    account,
     agents,
     auth,
     connections,
@@ -31,6 +32,7 @@ from .routes import (
     run_events,
     tools,
     workflows,
+    workspace,
 )
 from .services.knowledge import recover_interrupted
 
@@ -84,6 +86,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(knowledge.router)
     api.include_router(providers.router)
     api.include_router(connections.router)
+    api.include_router(account.router)
+    api.include_router(workspace.router)
     api.include_router(members.router)
     api.include_router(flows.router)
     api.include_router(run_events.router)

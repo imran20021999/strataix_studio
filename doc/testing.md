@@ -4,8 +4,8 @@
 
 | Suite | Tooling | Location | Count (current) |
 |---|---|---|---|
-| Frontend | Vitest + Testing Library + jsdom | `frontend/src/**/*.test.ts(x)` | 172 tests / 28 files |
-| API | pytest + FastAPI TestClient (httpx) + real Postgres | `backend/tests/` | 414 tests |
+| Frontend | Vitest + Testing Library + jsdom | `frontend/src/**/*.test.ts(x)` | 179 tests / 29 files |
+| API | pytest + FastAPI TestClient (httpx) + real Postgres | `backend/tests/` | 430 tests |
 
 Commands:
 
@@ -25,6 +25,8 @@ two app instances, window reset, fail-open) and a two-worker case in `test_worke
 Milestone 10 suites: `test_permissions.py` (every write route declares a role dependency, permission
 table) and `test_members.py` (sharing inside a workspace and not across, role matrix, members, invite
 lifecycle, last owner, removal keeps work, token never stored); `invites` is in the RLS test.
+Milestone 11 suite: `test_account.py` (password change signs out other devices only, wrong or unchanged
+password refused, revoke-others, workspace read by every role, rename owner-only and validated).
 Manual checks: `npm run backup && npm run backup:verify`; `docker compose ps` shows 2 `api` and 2
 `worker` healthy; stopping one replica leaves `/api/health` answering.
 

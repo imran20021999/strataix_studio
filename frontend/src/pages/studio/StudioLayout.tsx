@@ -5,6 +5,7 @@ import {
   KeyIcon,
   LogOutIcon,
   MoonIcon,
+  SettingsIcon,
   SunIcon,
   ToolIcon,
   UsersIcon,
@@ -66,6 +67,13 @@ export default function StudioLayout() {
             <KeyIcon />
             Connections
           </NavLink>
+          <NavLink
+            to="/studio/settings"
+            className={({ isActive }) => `studio__nav-link${isActive ? ' is-active' : ''}`}
+          >
+            <SettingsIcon />
+            Settings
+          </NavLink>
           {user?.role === 'owner' && (
             <NavLink
               to="/studio/members"
@@ -80,7 +88,9 @@ export default function StudioLayout() {
         <div className="studio__sidebar-foot">
           <span className="studio__user" title={`${user?.email} · ${user?.role}`}>
             {user?.email}
-            <small className="studio__role">{user?.role}</small>
+            <small className="studio__role">
+              {user?.workspaceName} · {user?.role}
+            </small>
           </span>
           <button
             type="button"

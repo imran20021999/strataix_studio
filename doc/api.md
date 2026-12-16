@@ -175,6 +175,22 @@ Public (rate limited like sign-in):
 - `POST /api/invite-links/{token}/accept` — `{ password }`; creates the account, signs it in,
   `201 { user }`. Unknown, expired, used and revoked links all return the same `404 INVALID_INVITE`.
 
+## Account and workspace
+
+Open to every signed-in role:
+- `POST /api/account/password` — `{ currentPassword, newPassword }` (8 to 200 characters, different
+  from the current one); `204`. Ends the user's sessions on every other device; this one stays.
+  A wrong current password returns `400 WRONG_PASSWORD` (not 401, which would sign the user out
+  in the client).
+- `POST /api/account/sessions/revoke-others` — `204`; same, without changing the password.
+- `GET /api/workspace` — `{ workspace: { name, maxConcurrentRuns, memberCount, limits: { steps,
+  seconds, tokens } } }`. The limits are the server's per-run settings.
+
+Owner only:
+- `PATCH /api/workspace` — `{ name }` (trimmed, 1 to 120 characters); returns the same shape.
+
+Both account routes share the sign-in rate limit.
+
 ## Providers
 
 `GET /api/providers` lists five providers in a fixed order: `anthropic`, `deepseek`, `openai`,

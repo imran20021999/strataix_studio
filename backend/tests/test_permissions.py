@@ -15,6 +15,8 @@ OPEN_TO_ALL_ROLES = {
     ("POST", "/api/flows/{workflow_id}/runs"),
     ("POST", "/api/runs/{run_id}/cancel"),
     ("POST", "/api/invite-links/{token}/accept"),
+    ("POST", "/api/account/password"),
+    ("POST", "/api/account/sessions/revoke-others"),
 }
 
 

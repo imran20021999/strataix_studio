@@ -18,6 +18,8 @@ type AuthContextValue = {
   signup: (email: string, password: string) => Promise<void>
   acceptInvite: (token: string, password: string) => Promise<void>
   logout: () => Promise<void>
+  /** Re-reads the signed-in user, e.g. after the workspace is renamed. */
+  refreshUser: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -75,9 +77,14 @@ export function AuthProvider({
     setUser(null)
   }, [])
 
+  const refreshUser = useCallback(async () => {
+    const data = await api.get<{ user: User }>(endpoints.auth.me)
+    setUser(data.user)
+  }, [])
+
   const value = useMemo(
-    () => ({ user, loading, login, signup, acceptInvite, logout }),
-    [user, loading, login, signup, acceptInvite, logout],
+    () => ({ user, loading, login, signup, acceptInvite, logout, refreshUser }),
+    [user, loading, login, signup, acceptInvite, logout, refreshUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -24,6 +24,13 @@ export const endpoints = {
   providers: {
     list: '/providers',
   },
+  account: {
+    password: '/account/password',
+    revokeOthers: '/account/sessions/revoke-others',
+  },
+  workspace: {
+    detail: '/workspace',
+  },
   members: {
     list: '/members',
     detail: (id: string) => `/members/${encodeURIComponent(id)}`,

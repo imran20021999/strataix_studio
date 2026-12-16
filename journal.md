@@ -22,6 +22,34 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-16 21:30 IST — Milestone 11 deployed and checked
+- **Type:** deploy
+- **Summary:** `npm run deploy:all` (api 2, worker 2, web rebuilt; no migration). Live check with temporary
+  accounts, deleted afterwards: wrong current password gives `400 WRONG_PASSWORD`; after a change the
+  device that changed it stays signed in, the other gets 401, and the old password no longer signs in;
+  workspace read shows name, size and limits 25 / 300 / 100,000 / 5; owner rename works and an invited
+  viewer sees the new name but gets 403 on rename.
+- **Verification:** `/api/health` ok, all containers healthy, lint, typecheck and build clean.
+  Not checked: the Settings page itself in a browser (unit tests only), revoke-others over HTTP live
+  (API test only).
+
+---
+
+## 2026-12-16 21:00 IST — Account and workspace settings (milestone 11)
+- **Type:** feature
+- **Summary:** Any signed-in user can change their password (other devices are signed out, this one
+  stays) or sign out other devices; every role can read the workspace's name, size and run limits; owners
+  can rename the workspace. New Settings page at `/studio/settings` (nav item for everyone); the sidebar
+  shows workspace name and role. A wrong current password returns 400, not 401, so the client does not
+  treat it as an expired session. No migration: `tenants` and `sessions` were already granted and
+  tenant-bound.
+- **Files:** `routes/account.py`, `routes/workspace.py`, `services/account.py`, `services/workspace.py`,
+  `account_schemas.py`, `repositories/{sessions,users}.py`, `middleware.py` (auth rate limit),
+  `frontend/src/pages/studio/SettingsPage.tsx`, `auth/AuthContext.tsx` (`refreshUser`), `styles/studio/settings.css`.
+- **Verification:** API 430 tests, web 179 tests. Deploy and live check in the next entry.
+
+---
+
 ## 2026-12-16 19:30 IST — Git repository created and pushed
 - **Type:** chore
 - **Summary:** The project was not under version control. Ran `git init -b main`, committed everything

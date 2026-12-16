@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import select, text
+from sqlalchemy import delete, select, text
 from sqlalchemy.orm import Session
 
 from ..models import SessionRecord, User
@@ -35,3 +35,12 @@ def delete_by_token_hash(db: Session, token_hash: str) -> None:
 
 def delete_expired(db: Session) -> None:
     db.execute(text("SELECT auth_delete_expired_sessions()"))
+
+
+def delete_others(db: Session, user_id: UUID, keep_token_hash: str) -> None:
+    """End every session of the user except the one presented."""
+    db.execute(
+        delete(SessionRecord).where(
+            SessionRecord.user_id == user_id, SessionRecord.token_hash != keep_token_hash
+        )
+    )
