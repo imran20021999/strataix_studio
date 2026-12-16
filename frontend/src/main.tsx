@@ -1,0 +1,20 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App'
+import { AuthProvider } from './auth/AuthContext'
+import './styles/tokens.css'
+import './styles/login.css'
+import './styles/auth-intro.css'
+import './styles/studio.css'
+import './styles/landing.css'
+
+const container = document.getElementById('root')
+if (!container) throw new Error('Root element not found')
+
+createRoot(container).render(
+  <StrictMode>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </StrictMode>,
+)

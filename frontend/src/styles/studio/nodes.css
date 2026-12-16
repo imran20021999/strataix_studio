@@ -1,0 +1,114 @@
+/* Nodes */
+
+.wf-node {
+  position: relative;
+  min-width: 180px;
+  max-width: 220px;
+  padding: 12px;
+  border: 1px solid var(--sx-line-2);
+  border-radius: var(--sx-radius-xl);
+  background: var(--sx-panel);
+  transition:
+    border-color var(--sx-transition),
+    box-shadow var(--sx-transition);
+}
+
+.wf-node.is-selected {
+  border-color: var(--sx-blue);
+  box-shadow: 0 0 0 2px var(--sx-blue-tint);
+}
+
+.wf-node.is-running {
+  border-color: var(--sx-blue);
+  box-shadow:
+    0 0 0 2px var(--sx-blue-tint),
+    0 0 24px -6px var(--sx-blue);
+}
+
+.wf-node.is-done {
+  border-color: color-mix(in srgb, var(--sx-ok) 55%, var(--sx-line));
+}
+
+.wf-node.is-cancelled {
+  border-color: var(--sx-warn);
+}
+
+.wf-node.is-failed {
+  border-color: var(--sx-danger);
+}
+
+.wf-node__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wf-node__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--sx-radius-md);
+  background: var(--sx-raised);
+  color: var(--sx-muted);
+}
+
+.wf-node--input .wf-node__icon {
+  color: var(--sx-ok);
+}
+
+.wf-node--agent .wf-node__icon {
+  background: var(--sx-blue-tint);
+  color: var(--sx-blue-text);
+}
+
+.wf-node--mcp_tool .wf-node__icon {
+  background: var(--sx-violet-tint);
+  color: var(--sx-violet-text);
+}
+
+.wf-node__title {
+  overflow: hidden;
+  color: var(--sx-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wf-node__sub {
+  margin: 6px 0 0;
+  color: var(--sx-faint);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.wf-node__pulse {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--sx-blue);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.wf-node__state {
+  margin-left: auto;
+  color: var(--sx-ok);
+  font-size: 12px;
+}
+
+.wf-node__state--failed {
+  color: var(--sx-danger);
+}
+
+.wf-node__state--cancelled {
+  color: var(--sx-warn);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

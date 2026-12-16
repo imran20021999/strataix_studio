@@ -1,0 +1,302 @@
+/* ---------- Workflow editor ---------- */
+
+.workflow-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: calc(100dvh - 140px);
+  min-height: 560px;
+}
+
+.wf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wf-header__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wf-header__name {
+  width: 320px;
+  max-width: 42vw;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--sx-radius-md);
+  background: transparent;
+  color: var(--sx-text);
+  font-family: var(--sx-font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wf-header__name:hover {
+  border-color: var(--sx-line);
+}
+
+.wf-header__name:focus {
+  border-color: var(--sx-blue);
+  outline: none;
+  background: var(--sx-panel);
+  box-shadow: 0 0 0 3px var(--sx-blue-tint);
+}
+
+.wf-header__dirty,
+.wf-header__saved {
+  flex: none;
+  font-family: var(--sx-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wf-header__dirty {
+  color: var(--sx-warn);
+}
+
+.wf-header__saved {
+  color: var(--sx-ok);
+}
+
+.wf-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wf-header__error {
+  max-width: 320px;
+  color: var(--sx-danger);
+  font-size: 12px;
+}
+
+.wf-body {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr) 255px;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+}
+
+.wf-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 0;
+}
+
+.wf-panel__title {
+  margin: 0 0 8px;
+  color: var(--sx-faint);
+  font-family: var(--sx-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Palette */
+
+.wf-palette,
+.wf-inspector,
+.wf-run {
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-2xl);
+  background: var(--sx-panel);
+}
+
+.wf-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  padding: 14px;
+}
+
+.wf-palette__list {
+  display: grid;
+  gap: 6px;
+}
+
+.wf-palette__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid transparent;
+  border-radius: var(--sx-radius-lg);
+  background: transparent;
+  color: var(--sx-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--sx-transition),
+    border-color var(--sx-transition);
+}
+
+.wf-palette__item:hover {
+  border-color: var(--sx-line);
+  background: var(--sx-raised);
+}
+
+.wf-palette__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--sx-radius-md);
+  background: var(--sx-raised);
+  color: var(--sx-muted);
+}
+
+.wf-palette__icon--input {
+  background: color-mix(in srgb, var(--sx-ok) 12%, transparent);
+  color: var(--sx-ok);
+}
+
+.wf-palette__icon--agent {
+  background: var(--sx-blue-tint);
+  color: var(--sx-blue-text);
+}
+
+.wf-palette__icon--mcp_tool {
+  background: var(--sx-violet-tint);
+  color: var(--sx-violet-text);
+}
+
+.wf-palette__name {
+  display: block;
+  font-size: 13px;
+}
+
+.wf-palette__hint {
+  display: block;
+  color: var(--sx-faint);
+  font-size: 11px;
+}
+
+.wf-palette__foot {
+  margin: auto 0 0;
+  color: var(--sx-faint);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+/* Inspector */
+
+.wf-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  padding: 14px;
+}
+
+.wf-inspector__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wf-inspector__empty {
+  margin: 0;
+  color: var(--sx-faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.wf-inspector__note {
+  margin: 0;
+  color: var(--sx-faint);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.wf-inspector .input,
+.wf-inspector .textarea,
+.wf-inspector .field input {
+  font-size: 13px;
+}
+
+/* Canvas */
+
+.workflow-canvas {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-2xl);
+  background: var(--sx-panel);
+}
+
+.workflow-canvas .react-flow {
+  --xy-background-color: var(--sx-panel);
+  --xy-edge-stroke: var(--sx-line-2);
+  --xy-edge-stroke-selected: var(--sx-blue);
+  --xy-node-border-radius: var(--sx-radius-xl);
+  --xy-selection-background-color: color-mix(in srgb, var(--sx-blue) 8%, transparent);
+  --xy-selection-border: 1px dashed color-mix(in srgb, var(--sx-blue) 60%, transparent);
+}
+
+.workflow-canvas .react-flow__node {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workflow-canvas .react-flow__handle {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--sx-line-2);
+  background: var(--sx-raised);
+}
+
+.workflow-canvas .react-flow__handle:hover {
+  border-color: var(--sx-blue);
+  background: var(--sx-blue);
+}
+
+.workflow-canvas .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-lg);
+  box-shadow: none;
+}
+
+.workflow-canvas .react-flow__controls-button {
+  border-bottom: 1px solid var(--sx-line);
+  background: var(--sx-panel);
+  color: var(--sx-text);
+}
+
+.workflow-canvas .react-flow__controls-button:hover {
+  background: var(--sx-raised);
+}
+
+.workflow-canvas .react-flow__attribution {
+  background: transparent;
+  color: var(--sx-faint);
+  font-size: 9px;
+}
+
+.workflow-canvas .react-flow__attribution a {
+  color: var(--sx-faint);
+}
+
+.workflow-canvas__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--sx-faint);
+  font-size: 13px;
+}

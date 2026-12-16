@@ -1,0 +1,28 @@
+# Claude Code personal settings (not shared)
+.claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+.deploy/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Python tool caches
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+
+# Environment and local files
+.env
+.env.*
+*.local
+.DS_Store
+
+# Database backups
+backups/
+
+# keep the template
+!.env.example

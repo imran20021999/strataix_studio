@@ -1,0 +1,91 @@
+/*
+ * Strataix design tokens.
+ * Values lifted verbatim from design.strataix.in (globals @theme block).
+ * Never hardcode a hex in a component — reference these.
+ */
+
+:root {
+  --sx-bg: #08090e;
+  --sx-panel: #0e1016;
+  --sx-raised: #161921;
+
+  --sx-line: #1a1d26;
+  --sx-line-2: #262a35;
+
+  --sx-text: #e9e9ed;
+  --sx-muted: #9397ab;
+  --sx-faint: #75798c;
+
+  --sx-blue: #2f6fff;
+  --sx-blue-text: #8fb2ff;
+  --sx-blue-tint: #0f1a3d;
+  --sx-blue-tint-2: #17295e;
+
+  --sx-violet: #7b61ff;
+  --sx-violet-text: #b6a6ff;
+  --sx-violet-tint: #1e1b3d;
+
+  --sx-danger: #ed756e;
+  --sx-warn: #e6b55d;
+  --sx-ok: #5bc99e;
+
+  --sx-radius-sm: 4px;
+  --sx-radius-md: 6px;
+  --sx-radius-lg: 8px;
+  --sx-radius-xl: 10px;
+  --sx-radius-2xl: 14px;
+  --sx-radius-full: 999px;
+
+  --sx-space-1: 4px;
+  --sx-space-2: 8px;
+  --sx-space-3: 12px;
+  --sx-space-4: 16px;
+  --sx-space-6: 24px;
+  --sx-space-8: 32px;
+  --sx-space-12: 48px;
+  --sx-space-16: 64px;
+
+  --sx-font-display: "Michroma", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --sx-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --sx-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --sx-shadow-1: 0 8px 24px -14px #00000080;
+  --sx-shadow-2: 0 20px 50px -26px #0000008c;
+  --sx-shadow-3: 0 30px 80px -40px #000c;
+  --sx-glow: 0 0 0 1px rgb(47 111 255 / 0.1), 0 24px 60px -30px rgb(47 111 255 / 0.5);
+
+  --sx-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sx-transition: 0.15s var(--sx-ease);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --sx-bg: #f6f6f8;
+  --sx-panel: #fcfcfe;
+  --sx-raised: #f1f2f6;
+
+  --sx-line: #e4e6ed;
+  --sx-line-2: #cdd0dc;
+
+  --sx-text: #1b1d29;
+  --sx-muted: #4a4e62;
+  --sx-faint: #75798c;
+
+  --sx-blue: #1a5fff;
+  --sx-blue-text: #1a4fd6;
+  --sx-blue-tint: #e6edff;
+  --sx-blue-tint-2: #cfdcff;
+
+  --sx-violet: #5c4bd9;
+  --sx-violet-text: #4336ac;
+  --sx-violet-tint: #ede9ff;
+
+  --sx-danger: #c13c3b;
+  --sx-warn: #b77610;
+  --sx-ok: #008660;
+
+  --sx-glow: 0 0 0 1px rgb(26 95 255 / 0.08), 0 24px 60px -30px rgb(26 95 255 / 0.35);
+
+  color-scheme: light;
+}

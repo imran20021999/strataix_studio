@@ -1,0 +1,154 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.db
+    image: rand_app-db
+    container_name: rand_app_db
+    environment:
+      POSTGRES_USER: rand_app
+      POSTGRES_PASSWORD: rand_app
+      POSTGRES_DB: rand_app
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U rand_app -d rand_app']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: rand_app_redis
+    command: ['redis-server', '--appendonly', 'yes']
+    # For tests on the host only; not reachable from other machines.
+    ports:
+      - '127.0.0.1:6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Applies migrations once, then exits. It alone holds the owner credentials.
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: rand_app-api
+    command: ['alembic', 'upgrade', 'head']
+    environment:
+      DATABASE_URL: postgres://rand_app_app:rand_app_app@db:5432/rand_app
+      MIGRATION_DATABASE_URL: postgres://rand_app:rand_app@db:5432/rand_app
+      APP_DB_PASSWORD: rand_app_app
+      MASTER_ENCRYPTION_KEY: ${MASTER_ENCRYPTION_KEY:?run scripts/init-secrets.sh first}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  # Two replicas; nginx spreads requests over them. No container_name, so they can be scaled.
+  api:
+    image: rand_app-api
+    # Only nginx reaches the API, so it may trust the forwarded client address.
+    command:
+      [
+        'uvicorn',
+        'app.main:app',
+        '--host',
+        '0.0.0.0',
+        '--port',
+        '3001',
+        '--timeout-graceful-shutdown',
+        '5',
+        '--proxy-headers',
+        '--forwarded-allow-ips',
+        '*',
+      ]
+    deploy:
+      replicas: 2
+    environment:
+      DATABASE_URL: postgres://rand_app_app:rand_app_app@db:5432/rand_app
+      NODE_ENV: production
+      PORT: '3001'
+      HOST: 0.0.0.0
+      APP_ORIGIN: http://localhost:8080
+      COOKIE_SECURE: 'false'
+      REDIS_URL: redis://redis:6379/0
+      # Hosts tools may call (from .env); empty switches HTTP, MCP and web-page sources off.
+      TOOL_HTTP_ALLOWED_HOSTS: ${TOOL_HTTP_ALLOWED_HOSTS:-}
+      # Compose reads this from the repo-root .env; scripts/init-secrets.sh creates it.
+      MASTER_ENCRYPTION_KEY: ${MASTER_ENCRYPTION_KEY:?run scripts/init-secrets.sh first}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3001/api/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  # Same image as the API. Starts after it, so migrations have already run.
+  worker:
+    image: rand_app-api
+    deploy:
+      replicas: 2
+    command: ['python', '-m', 'app.worker.main']
+    # Time for runs to reach their next step and go back to the queue.
+    stop_grace_period: 60s
+    environment:
+      DATABASE_URL: postgres://rand_app_app:rand_app_app@db:5432/rand_app
+      REDIS_URL: redis://redis:6379/0
+      TOOL_HTTP_ALLOWED_HOSTS: ${TOOL_HTTP_ALLOWED_HOSTS:-}
+      # Flow runs: restrict checkpoint deserialization, and never send traces to LangSmith.
+      LANGGRAPH_STRICT_MSGPACK: 'true'
+      LANGSMITH_TRACING: 'false'
+      WORKER_CONCURRENCY: '4'
+      RUN_MAX_STEPS: '25'
+      RUN_TIMEOUT_SECONDS: '300'
+      RUN_MAX_TOKENS: '100000'
+      MASTER_ENCRYPTION_KEY: ${MASTER_ENCRYPTION_KEY:?run scripts/init-secrets.sh first}
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'python', '-m', 'app.worker.health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    container_name: rand_app_web
+    ports:
+      - '8080:80'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  redis_data:

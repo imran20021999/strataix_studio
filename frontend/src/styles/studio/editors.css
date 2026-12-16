@@ -1,0 +1,184 @@
+/* ---------- Agent editor ---------- */
+
+.editor-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -12px 0 16px;
+  font-family: var(--sx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editor-status__dirty {
+  color: var(--sx-warn);
+}
+
+.editor-status__saved {
+  color: var(--sx-ok);
+}
+
+.editor-status__error {
+  color: var(--sx-danger);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.editor-form {
+  display: grid;
+  gap: 20px;
+  max-width: 820px;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tool-fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.tool-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-lg);
+  background: var(--sx-panel);
+  cursor: pointer;
+}
+
+.tool-option:has(input:checked) {
+  border-color: var(--sx-blue);
+  background: var(--sx-blue-tint);
+}
+
+.tool-option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  border-radius: var(--sx-radius-sm);
+  accent-color: var(--sx-blue);
+}
+
+.tool-option__text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.tool-option__name {
+  display: block;
+  font-size: 13.5px;
+}
+
+.tool-option__id {
+  display: block;
+  overflow: hidden;
+  color: var(--sx-faint);
+  font-family: var(--sx-font-mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-skeleton {
+  height: 60vh;
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-2xl);
+  background: linear-gradient(90deg, var(--sx-panel), var(--sx-raised), var(--sx-panel));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.modal-backdrop__dismiss {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.modal {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius-2xl);
+  background: var(--sx-panel);
+  box-shadow: var(--sx-shadow-3);
+}
+
+.modal--sm {
+  max-width: 400px;
+}
+
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal__desc {
+  margin: 4px 0 0;
+  color: var(--sx-muted);
+  font-size: 13px;
+}
+
+.modal__message {
+  margin: 8px 0 20px;
+  color: var(--sx-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* A dialog form puts its buttons right after a field, which needs the gap a message gives. */
+.modal form .modal__actions {
+  margin-top: 16px;
+}

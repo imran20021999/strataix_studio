@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  web:
+    name: Web (lint, types, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint:web
+      - run: sh scripts/check-file-size.sh
+      - run: npm --prefix frontend run typecheck
+      - run: npm --prefix frontend run test:web
+      - run: npm --prefix frontend run build
+
+  api:
+    name: API (lint, types, tests)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        # pgvector is required by the knowledge base (migration 0006).
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: rand_app
+          POSTGRES_PASSWORD: rand_app
+          POSTGRES_DB: rand_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U rand_app -d rand_app"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    env:
+      REDIS_URL: redis://localhost:6379/0
+      DATABASE_URL: postgres://rand_app:rand_app@localhost:5432/rand_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+      - run: pip install -r backend/requirements-dev.txt
+      - run: ruff check backend
+      - run: ruff format --check backend
+      - run: mypy
+      - run: lint-imports pyproject.toml
+        env:
+          PYTHONPATH: backend
+      - run: pytest backend/tests -q
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile.api -t rand-app-api:ci .
+      - run: docker build -f docker/Dockerfile.web -t rand-app-web:ci .

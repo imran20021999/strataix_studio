@@ -1,0 +1,93 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+  "B008", # FastAPI Depends()/Field() calls in argument defaults are idiomatic
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.13"
+files = ["backend/app"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+
+[tool.importlinter]
+root_packages = ["app"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture: routes -> services -> repositories -> models"
+type = "layers"
+layers = [
+  "app.routes",
+  "app.services",
+  "app.repositories",
+  "app.models",
+]
+
+[[tool.importlinter.contracts]]
+name = "Routes never import repositories directly"
+type = "forbidden"
+source_modules = ["app.routes"]
+forbidden_modules = ["app.repositories"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Services are framework-free"
+type = "forbidden"
+source_modules = ["app.services"]
+forbidden_modules = ["fastapi", "starlette"]
+
+[[tool.importlinter.contracts]]
+name = "Provider catalog and discovery stay framework-free"
+type = "forbidden"
+source_modules = ["app.catalog", "app.providers"]
+forbidden_modules = ["fastapi", "starlette"]
+
+[[tool.importlinter.contracts]]
+name = "Server-side tools stay framework-free"
+type = "forbidden"
+source_modules = ["app.tools", "app.knowledge"]
+forbidden_modules = ["fastapi", "starlette", "sqlalchemy", "openai", "anthropic"]
+
+[[tool.importlinter.contracts]]
+name = "Only app.llm imports provider SDKs"
+type = "forbidden"
+source_modules = ["app.catalog", "app.providers", "app.services", "app.routes", "app.repositories", "app.deps", "app.config", "app.tools", "app.knowledge"]
+forbidden_modules = ["openai", "anthropic"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "The model gateway stays framework-free"
+type = "forbidden"
+source_modules = ["app.llm"]
+forbidden_modules = ["app.routes", "app.services", "app.repositories", "fastapi", "starlette"]
+
+
+[[tool.importlinter.contracts]]
+name = "The flow engine stays framework and database free"
+type = "forbidden"
+source_modules = ["app.engine"]
+forbidden_modules = ["app.routes", "app.services", "app.repositories", "fastapi", "starlette", "sqlalchemy", "openai", "anthropic"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only app.engine.chat_models imports LangChain provider packages"
+type = "forbidden"
+source_modules = ["app.engine.compiler", "app.engine.guard", "app.engine.mcp_adapter", "app.engine.spec", "app.engine.tools", "app.services", "app.routes", "app.repositories", "app.tools", "app.knowledge", "app.llm"]
+forbidden_modules = ["langchain_anthropic", "langchain_openai"]
+allow_indirect_imports = true

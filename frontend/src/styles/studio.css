@@ -1,0 +1,14 @@
+/* ============================================================
+   Studio styles, split by responsibility (600-line file limit).
+   Import order preserves the original cascade.
+   ============================================================ */
+
+@import "./studio/layout.css";
+@import "./studio/editors.css";
+@import "./studio/tools.css";
+@import "./studio/agent-run.css";
+@import "./studio/workflow.css";
+@import "./studio/nodes.css";
+@import "./studio/run.css";
+@import "./studio/members.css";
+@import "./studio/responsive.css";
