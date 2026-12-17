@@ -44,6 +44,16 @@ describe('LandingPage', () => {
     expect(screen.getAllByRole('region')).toHaveLength(5)
   })
 
+  it('lists the supported model providers', () => {
+    renderAt(null)
+    const list = screen.getByRole('list', { name: /supported model providers/i })
+    expect(
+      within(list)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['Anthropic', 'OpenAI', 'Google Gemini', 'Mistral', 'DeepSeek'])
+  })
+
   it('switches and remembers the theme', async () => {
     renderAt(null)
     await userEvent.click(screen.getByRole('button', { name: /switch to light theme/i }))

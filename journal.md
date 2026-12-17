@@ -22,6 +22,34 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-17 13:30 IST — Intro uses the full Strataix wordmark
+
+- **Type:** styling fix
+- **Summary:** The intro showed the narrow SX monogram; it now shows the full STRATAIX wordmark large (up to 420 px) with a blur-in, a light sheen sweep, an "AI Studio" caption and the progress line. Also fixed the overlay's positioning (`.landing > .intro`) so it covers the page.
+- **Files:** `frontend/src/components/landing/IntroSplash.tsx`, `frontend/src/styles/landing-intro.css`.
+- **Verification:** web tests 184 passed, typecheck clean; redeployed web, `/api/health` ok.
+
+## 2026-12-17 13:00 IST — Landing page intro animation
+
+- **Type:** feature (frontend, styling)
+- **Summary:** A full-screen Strataix intro (mark with expanding rings, wordmark reveal, gradient progress line, then a fade out, about 2.2 s) plays before the landing page. It runs once per browser session (`sessionStorage` key `sx-intro-seen`), is skipped under `prefers-reduced-motion`, is hidden from assistive tech and can be dismissed with a click.
+- **Files:** `frontend/src/components/landing/IntroSplash.tsx` (+test), `frontend/src/styles/landing-intro.css`, `frontend/src/pages/LandingPage.tsx`, `frontend/src/main.tsx`.
+- **Verification:** web tests 184 passed, typecheck and lint clean; deploy result in the next step.
+
+## 2026-12-17 12:20 IST — Landing page header fix
+
+- **Type:** bug fix (styling)
+- **Summary:** The sticky header was overridden by `.landing > :not(...)` (position: relative); selector made more specific. Scrolled background raised to 88% opacity so content does not bleed through. Redeployed web; checked in the built-in browser (light theme): header stays pinned and blurs.
+- **Files:** `frontend/src/styles/landing-motion.css`.
+- **Verification:** `/api/health` ok after `npm run deploy:web`.
+
+## 2026-12-17 12:00 IST — Landing page: sticky header, run preview, provider strip
+
+- **Type:** feature (frontend, styling)
+- **Summary:** Header is now sticky and blurs once the page scrolls; hero gains an illustrative run-panel preview whose trace lines appear one by one (decorative, hidden from assistive tech), a "Works with" provider strip (the five supported providers), and a pointer-following spotlight on cards. Reduced-motion rules already cover the new animations.
+- **Files:** `frontend/src/components/landing/{LandingSections.tsx,content.ts}`, `frontend/src/styles/landing-motion.css`, `frontend/src/pages/LandingPage.test.tsx`.
+- **Verification:** web tests, typecheck, lint pass; deploy result below.
+
 ## 2026-12-17 11:00 IST — Landing page motion and animation
 
 - **Type:** feature (frontend, styling)

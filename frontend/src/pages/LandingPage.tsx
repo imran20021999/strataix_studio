@@ -1,3 +1,4 @@
+import IntroSplash from '../components/landing/IntroSplash'
 import {
   Capabilities,
   FinalCta,
@@ -11,6 +12,7 @@ import {
 export default function LandingPage() {
   return (
     <div className="landing">
+      <IntroSplash />
       <div className="auth__aurora" aria-hidden="true" />
       <div className="auth__vignette" aria-hidden="true" />
       <LandingHeader />

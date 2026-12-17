@@ -51,3 +51,13 @@ export const CAPABILITIES = [
     body: 'Each workspace is isolated in the database, and outbound calls only reach approved public hosts.',
   },
 ] as const
+
+export const PROVIDERS = ['Anthropic', 'OpenAI', 'Google Gemini', 'Mistral', 'DeepSeek'] as const
+
+/** Illustrative run trace shown in the hero. */
+export const TRACE = [
+  { kind: 'input', label: 'Summarise this support ticket', meta: 'start' },
+  { kind: 'agent', label: 'Triage agent', meta: 'streaming' },
+  { kind: 'tool', label: 'search_tickets', meta: 'MCP · 240 ms' },
+  { kind: 'output', label: 'Summary ready', meta: 'done' },
+] as const

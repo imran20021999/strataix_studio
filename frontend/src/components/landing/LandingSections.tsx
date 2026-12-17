@@ -1,9 +1,16 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, type PointerEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useReveal } from '../../lib/useReveal'
 import { useTheme } from '../../theme/useTheme'
 import { MoonIcon, SunIcon } from '../ui/icons'
-import { CANVAS_STEPS, CAPABILITIES, STEPS } from './content'
+import { CANVAS_STEPS, CAPABILITIES, PROVIDERS, STEPS, TRACE } from './content'
+
+/** Moves the card's hover spotlight to the pointer. */
+function trackPointer(event: PointerEvent<HTMLElement>) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+}
 
 /** Delay step for a card's entrance, as a CSS custom property. */
 function staggerStyle(index: number): CSSProperties {
@@ -12,8 +19,15 @@ function staggerStyle(index: number): CSSProperties {
 
 export function LandingHeader() {
   const { theme, toggle } = useTheme()
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className="landing__top">
+    <header className={`landing__top${scrolled ? ' is-scrolled' : ''}`}>
       <Link className="auth__lockup" to="/" aria-label="Strataix AI Studio home">
         <img
           src={theme === 'dark' ? '/brand/wordmark-light.png' : '/brand/wordmark-dark.png'}
@@ -75,7 +89,38 @@ export function Hero() {
         <span className="auth-diagram__link" />
         <span className="auth-diagram__node auth-diagram__node--out">Output</span>
       </div>
+      <RunPreview />
+      <p className="landing__providers-label">Works with</p>
+      <ul className="landing__providers" aria-label="Supported model providers">
+        {PROVIDERS.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
     </section>
+  )
+}
+
+/** A static illustration of the run panel; the lines appear one by one. */
+function RunPreview() {
+  return (
+    <div className="landing__preview" aria-hidden="true">
+      <div className="landing__preview-bar">
+        <span className="landing__dot" />
+        <span className="landing__dot" />
+        <span className="landing__dot" />
+        <span className="landing__preview-title">Run · example</span>
+        <span className="landing__live">live</span>
+      </div>
+      <ol className="landing__trace">
+        {TRACE.map((line, i) => (
+          <li key={line.label} style={staggerStyle(i)}>
+            <span className="landing__trace-kind">{line.kind}</span>
+            <span className="landing__trace-label">{line.label}</span>
+            <span className="landing__trace-meta">{line.meta}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -89,7 +134,12 @@ export function HowItWorks() {
       </h2>
       <ol className="landing__grid landing__grid--3">
         {STEPS.map((step, i) => (
-          <li className="landing__card" key={step.index} style={staggerStyle(i)}>
+          <li
+            className="landing__card"
+            onPointerMove={trackPointer}
+            key={step.index}
+            style={staggerStyle(i)}
+          >
             <span className="auth-features__index">{step.index}</span>
             <h3 className="auth-features__title">{step.title}</h3>
             <p className="auth-features__body">{step.body}</p>
@@ -110,7 +160,12 @@ export function FlowShowcase() {
       </h2>
       <ul className="landing__grid landing__grid--4">
         {CANVAS_STEPS.map((step, i) => (
-          <li className="landing__card" key={step.name} style={staggerStyle(i)}>
+          <li
+            className="landing__card"
+            onPointerMove={trackPointer}
+            key={step.name}
+            style={staggerStyle(i)}
+          >
             <h3 className="auth-features__title">{step.name}</h3>
             <p className="auth-features__body">{step.body}</p>
           </li>
@@ -130,7 +185,12 @@ export function Capabilities() {
       </h2>
       <ul className="landing__grid landing__grid--3">
         {CAPABILITIES.map((item, i) => (
-          <li className="landing__card" key={item.title} style={staggerStyle(i)}>
+          <li
+            className="landing__card"
+            onPointerMove={trackPointer}
+            key={item.title}
+            style={staggerStyle(i)}
+          >
             <h3 className="auth-features__title">{item.title}</h3>
             <p className="auth-features__body">{item.body}</p>
           </li>
