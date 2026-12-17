@@ -1,26 +1,30 @@
 import IntroSplash from '../components/landing/IntroSplash'
 import {
-  Capabilities,
+  Faq,
+  Features,
   FinalCta,
-  FlowShowcase,
-  Hero,
   HowItWorks,
   LandingFooter,
-  LandingHeader,
-} from '../components/landing/LandingSections'
+  QuickStart,
+  Workspaces,
+} from '../components/landing/LandingBlocks'
+import { Hero, LandingHeader, ScrollProgress } from '../components/landing/LandingSections'
 
 export default function LandingPage() {
   return (
     <div className="landing">
       <IntroSplash />
+      <ScrollProgress />
       <div className="auth__aurora" aria-hidden="true" />
       <div className="auth__vignette" aria-hidden="true" />
       <LandingHeader />
       <main className="landing__main">
         <Hero />
         <HowItWorks />
-        <FlowShowcase />
-        <Capabilities />
+        <Features />
+        <Workspaces />
+        <QuickStart />
+        <Faq />
         <FinalCta />
       </main>
       <LandingFooter />

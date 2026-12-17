@@ -22,6 +22,41 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-17 17:30 IST — Hero blue light restored, as on the reference
+
+- **Type:** styling
+- **Summary:** Page glow (selector made specific enough to beat the light-theme rule; lights now sit at z-index 0 above the body background so they are visible) is back to blue top left and violet top right (token-based, both themes), plus a soft blue halo behind the hero studio window, matching the reference page at localhost:8090.
+- **Files:** `frontend/src/styles/landing-canvas.css`.
+- **Verification:** lint clean; deployed web, `/api/health` ok; checked in the built-in browser.
+
+## 2026-12-17 17:00 IST — Landing page made wider
+
+- **Type:** styling
+- **Summary:** Page container widened from 1120 px to 1360 px (header aligned to it), hero title scales up to 68 px, FAQ column 880 px.
+- **Files:** `frontend/src/styles/{landing,landing-motion,landing-ref}.css`.
+- **Verification:** lint clean; deployed web, `/api/health` ok.
+
+## 2026-12-17 16:30 IST — Landing page restructured after the reference page
+
+- **Type:** feature / redesign (frontend)
+- **Summary:** Landing page rebuilt in the style of the reference page at localhost:8090: section nav in the header (How it works, Features, Workspaces, Quick start, FAQ) with smooth scrolling; pill badge, faint grid behind the hero; hero mock is now a studio window (flow canvas, "v3 published", Run, live run trace) with two floating status chips; a "One canvas. Nothing in your way." pipeline diagram (flow → worker → models and MCP tools, request/result dots, run trace below); feature cards with gradient edge; Workspaces and roles split section with a role chain; Quick start steps with an animated terminal; FAQ accordion (native details); closing call-to-action panel. Copy describes only what the product does today. Removed the old four-step section, standalone run preview, pill diagram and their CSS.
+- **Files:** `frontend/src/components/landing/{LandingSections,LandingBlocks,HeroMock}.tsx`, `helpers.ts`, `content.ts`, `frontend/src/pages/LandingPage.tsx` (+test), `frontend/src/styles/{landing-ref,landing-canvas,landing-motion,landing-motion2,landing}.css`, `frontend/src/main.tsx`.
+- **Verification:** web tests 186 passed, typecheck and lint clean; `npm run deploy:web`, `/api/health` ok; checked in the built-in browser (light, desktop width): hero, diagram, workspaces, quick start and FAQ render; floating chips moved outside the window so they do not cover text. Not checked: dark theme, mobile, reduced motion. Known gap: opening the page with a `#section` hash does not scroll to it on first load (links on the page work).
+
+## 2026-12-17 15:00 IST — Landing page: blue glow replaced by a flow canvas
+
+- **Type:** feature / styling
+- **Summary:** Removed the drifting blue orb (and the old pill diagram) and trimmed the page glow to one faint light at the top left. The hero is now two columns: copy on the left, an animated flow-canvas illustration on the right (editor bar with "Run", dotted board, four step nodes that float and light up in turn, links with flowing dashes). Run preview and provider strip sit below. Stacks to one column under 860 px; motion obeys `prefers-reduced-motion`.
+- **Files:** `frontend/src/components/landing/{LandingSections.tsx,content.ts}`, `frontend/src/styles/{landing-canvas.css,landing-motion.css,landing-motion2.css,landing.css}`, `frontend/src/main.tsx`.
+- **Verification:** web tests 185 passed, typecheck and lint clean; deploy and browser check below.
+
+## 2026-12-17 14:00 IST — Landing page: more motion
+
+- **Type:** feature (frontend, styling)
+- **Summary:** Scroll progress bar at the top; the hero title reveals word by word (blur and rise); the orb, run preview and diagram drift against the pointer (CSS `translate`, fed by `--px`/`--py`); provider chips bob out of step; a light travels along a connector line above the four canvas steps; cards scale slightly on hover. All covered by the reduced-motion rules (parallax `translate` also reset); connector hidden below 860 px.
+- **Files:** `frontend/src/components/landing/LandingSections.tsx`, `frontend/src/pages/LandingPage.tsx` (+test), `frontend/src/styles/landing-motion2.css`, `frontend/src/main.tsx`.
+- **Verification:** web tests 185 passed, lint and typecheck clean; `npm run deploy:web`, `/api/health` ok; checked in the built-in browser (light): progress bar, sticky header and connector light work. Node dots on cards were dropped (clipped by card overflow).
+
 ## 2026-12-17 13:30 IST — Intro uses the full Strataix wordmark
 
 - **Type:** styling fix

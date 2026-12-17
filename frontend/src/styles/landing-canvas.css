@@ -1,0 +1,225 @@
+/* Hero layout and the animated flow canvas that replaces the old glow. */
+
+@keyframes canvas-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes canvas-comet {
+  from {
+    stroke-dashoffset: 120;
+  }
+
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+@keyframes canvas-node-run {
+  0%,
+  100% {
+    border-color: var(--sx-line-2);
+    box-shadow: none;
+  }
+
+  6%,
+  26% {
+    border-color: var(--sx-blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--sx-blue) 18%, transparent);
+  }
+
+  34% {
+    border-color: var(--sx-line-2);
+    box-shadow: none;
+  }
+}
+
+@keyframes canvas-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.landing__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  column-gap: var(--sx-space-8);
+}
+
+.landing__hero > .landing__providers-label,
+.landing__hero > .landing__providers {
+  grid-column: 1 / -1;
+}
+
+.landing__mock {
+  position: relative;
+  translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -6px);
+  transition: translate 0.5s var(--sx-ease);
+  animation: landing-rise 0.9s var(--sx-ease) 0.4s both;
+}
+
+.landing__canvas {
+  border: 1px solid var(--sx-line-2);
+  border-radius: var(--sx-radius-xl);
+  background: color-mix(in srgb, var(--sx-panel) 90%, transparent);
+  box-shadow: var(--sx-shadow-3);
+  overflow: hidden;
+}
+
+.landing__canvas-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sx-line);
+}
+
+.landing__run {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--sx-radius-full);
+  background: var(--sx-blue-tint-2);
+  color: var(--sx-blue-text);
+  font-family: var(--sx-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.landing__canvas-board {
+  position: relative;
+  aspect-ratio: 560 / 520;
+  background-image: radial-gradient(var(--sx-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.landing__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing__link-base,
+.landing__link-flow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.landing__link-base {
+  stroke: var(--sx-line-2);
+  stroke-width: 1.5;
+}
+
+.landing__link-flow {
+  stroke: var(--sx-blue);
+  stroke-width: 2;
+  stroke-dasharray: 6 14;
+  animation: canvas-dash 1.2s linear infinite;
+}
+
+.landing__node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 25%;
+  padding: 9px 12px;
+  border: 1px solid var(--sx-line-2);
+  border-radius: var(--sx-radius-lg);
+  background: var(--sx-panel);
+  animation:
+    canvas-float 5s ease-in-out calc(var(--i, 0) * 0.6s) infinite,
+    canvas-node-run 7s ease-in-out calc(1.6s + var(--i, 0) * 1.4s) infinite;
+}
+
+.landing__node-kind {
+  color: var(--sx-blue-text);
+  font-family: var(--sx-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.landing__node--input .landing__node-kind {
+  color: var(--sx-ok);
+}
+
+.landing__node--output .landing__node-kind {
+  color: var(--sx-violet-text);
+}
+
+.landing__node-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.landing__node-sub {
+  color: var(--sx-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .landing__hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sx-space-10);
+  }
+
+  .landing__node {
+    padding: 6px 8px;
+  }
+
+  .landing__node-sub {
+    display: none;
+  }
+
+  .landing__node-title {
+    font-size: 11px;
+  }
+}
+
+/* Blue and violet light across the top of the page, as on the reference. */
+:root[data-theme] .landing .auth__aurora {
+  z-index: 0;
+  background:
+    radial-gradient(
+      46% 40% at 22% 16%,
+      color-mix(in srgb, var(--sx-blue) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      42% 38% at 80% 20%,
+      color-mix(in srgb, var(--sx-violet) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 42% at 60% 92%,
+      color-mix(in srgb, var(--sx-blue) 12%, transparent),
+      transparent 72%
+    );
+}
+
+/* A soft halo behind the studio window. */
+.landing__mock::before {
+  position: absolute;
+  inset: -16% -14%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sx-blue) 38%, transparent),
+    color-mix(in srgb, var(--sx-violet) 20%, transparent) 60%,
+    transparent 100%
+  );
+  content: "";
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* The body paints its own background, so the page lights sit above it rather than below. */
+.landing .auth__vignette {
+  z-index: 0;
+}

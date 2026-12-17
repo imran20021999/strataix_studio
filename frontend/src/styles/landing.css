@@ -1,7 +1,6 @@
 .landing {
   position: relative;
   min-height: 100vh;
-  background: var(--sx-bg);
   color: var(--sx-text);
   font-family: var(--sx-font-sans);
 }
@@ -16,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sx-space-4);
-  max-width: 1120px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: var(--sx-space-6) var(--sx-space-6) 0;
 }
@@ -61,7 +60,7 @@
 }
 
 .landing__main {
-  max-width: 1120px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 0 var(--sx-space-6) var(--sx-space-16);
 }
@@ -73,7 +72,7 @@
 .landing__title {
   margin: var(--sx-space-4) 0;
   font-family: var(--sx-font-display);
-  font-size: clamp(30px, 6vw, 56px);
+  font-size: clamp(30px, 5vw, 68px);
   font-weight: 400;
   line-height: 1.15;
 }
@@ -91,11 +90,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sx-space-6);
-}
-
-.landing__diagram {
-  margin-top: var(--sx-space-12);
-  flex-wrap: wrap;
 }
 
 .landing__section {
@@ -119,10 +113,6 @@
 
 .landing__grid--3 {
   grid-template-columns: repeat(3, 1fr);
-}
-
-.landing__grid--4 {
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .landing__card {
@@ -149,15 +139,13 @@
 }
 
 @media (max-width: 860px) {
-  .landing__grid--3,
-  .landing__grid--4 {
+  .landing__grid--3 {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 560px) {
-  .landing__grid--3,
-  .landing__grid--4 {
+  .landing__grid--3 {
     grid-template-columns: 1fr;
   }
 

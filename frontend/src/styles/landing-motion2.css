@@ -1,0 +1,74 @@
+/* More landing motion: scroll progress, word reveal, pointer parallax, flow connector. */
+
+@keyframes landing-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(3deg);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes landing-connector {
+  from {
+    background-position: -40% 0;
+  }
+
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@keyframes landing-bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.landing > .landing__progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sx-blue), var(--sx-violet));
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.landing__hero-copy > .landing__title {
+  animation: none;
+}
+
+.landing__word {
+  display: inline-block;
+  white-space: pre;
+  animation: landing-word 0.8s var(--sx-ease) calc(0.2s + var(--w, 0) * 0.11s) both;
+}
+
+/* Provider chips bob gently, out of step with each other. */
+.landing__providers li {
+  animation: landing-bob 4s ease-in-out calc(var(--i, 0) * 0.5s) infinite;
+}
+
+.landing__providers li:hover {
+  animation-play-state: paused;
+}
+
+/* Cards tilt a little toward the pointer on hover. */
+.landing__reveal.is-visible .landing__card:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__mock {
+    translate: none;
+  }
+}

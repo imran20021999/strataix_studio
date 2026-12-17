@@ -35,13 +35,29 @@ describe('LandingPage', () => {
     for (const link of signIns) expect(link).toHaveAttribute('href', '/login')
   })
 
-  it('names the four canvas steps and gives every section a heading', () => {
+  it('gives every section a heading and links the section nav to them', () => {
     renderAt(null)
-    const canvas = screen.getByRole('region', { name: /four steps, one line/i })
-    for (const step of ['Input', 'Agent', 'MCP tool', 'Output']) {
-      expect(within(canvas).getByRole('heading', { name: step })).toBeInTheDocument()
-    }
-    expect(screen.getAllByRole('region')).toHaveLength(5)
+    const nav = screen.getByRole('navigation', { name: 'Sections' })
+    const hrefs = within(nav)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'))
+    expect(hrefs).toEqual(['#how', '#features', '#workspaces', '#start', '#faq'])
+    for (const href of hrefs) expect(document.querySelector(href ?? '')).not.toBeNull()
+    expect(screen.getAllByRole('region')).toHaveLength(7)
+  })
+
+  it('answers the common questions in the FAQ', async () => {
+    renderAt(null)
+    const faq = screen.getByRole('region', { name: /questions people ask/i })
+    expect(within(faq).getAllByText(/\?$/)).toHaveLength(5)
+    await userEvent.click(within(faq).getByText(/are my provider keys stored/i))
+    expect(within(faq).getByText(/never shows them again/i)).toBeVisible()
+  })
+
+  it('keeps the animated heading readable as one sentence', () => {
+    renderAt(null)
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe('Build agents. Run them as flows.')
   })
 
   it('lists the supported model providers', () => {

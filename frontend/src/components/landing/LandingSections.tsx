@@ -1,20 +1,46 @@
 import { type CSSProperties, type PointerEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useReveal } from '../../lib/useReveal'
 import { useTheme } from '../../theme/useTheme'
 import { MoonIcon, SunIcon } from '../ui/icons'
-import { CANVAS_STEPS, CAPABILITIES, PROVIDERS, STEPS, TRACE } from './content'
+import { NAV_LINKS, PROVIDERS } from './content'
+import { HeroMock } from './HeroMock'
+import { staggerStyle } from './helpers'
 
-/** Moves the card's hover spotlight to the pointer. */
-function trackPointer(event: PointerEvent<HTMLElement>) {
-  const rect = event.currentTarget.getBoundingClientRect()
-  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+/** Thin bar at the top of the page that fills as the visitor scrolls. */
+export function ScrollProgress() {
+  const [bar, setBar] = useState<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (!bar) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      bar.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [bar])
+  return <div className="landing__progress" ref={setBar} aria-hidden="true" />
 }
 
-/** Delay step for a card's entrance, as a CSS custom property. */
-function staggerStyle(index: number): CSSProperties {
-  return { '--i': index } as CSSProperties
+/** Splits a line into words that rise in one after another. */
+function Words({ text, start }: { text: string; start: number }) {
+  return text.split(' ').map((word, i) => (
+    <span
+      className="landing__word"
+      style={{ '--w': start + i } as CSSProperties}
+      key={`${start}-${word}`}
+    >
+      {word}{' '}
+    </span>
+  ))
 }
 
 export function LandingHeader() {
@@ -37,6 +63,13 @@ export function LandingHeader() {
         />
         <span className="auth__product">AI Studio</span>
       </Link>
+      <nav className="landing__sections" aria-label="Sections">
+        {NAV_LINKS.map((link) => (
+          <a key={link.href} className="landing__link" href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
       <nav className="landing__nav" aria-label="Account">
         <Link className="landing__link" to="/login">
           Sign in
@@ -58,176 +91,52 @@ export function LandingHeader() {
   )
 }
 
+/** Feeds the pointer position (-1 to 1) to CSS so hero layers can drift with it. */
+function trackHero(event: PointerEvent<HTMLElement>) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2
+  const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2
+  event.currentTarget.style.setProperty('--px', x.toFixed(3))
+  event.currentTarget.style.setProperty('--py', y.toFixed(3))
+}
+
 export function Hero() {
   return (
-    <section className="landing__hero" aria-labelledby="landing-title">
-      <div className="landing__orb" aria-hidden="true" />
-      <p className="eyebrow">Strataix AI Studio</p>
-      <h1 className="landing__title" id="landing-title">
-        Build agents.
-        <br />
-        Run them as <span className="auth-aside__accent">flows</span>.
-      </h1>
-      <p className="landing__lede">
-        A visual workspace for composing model-backed agents and MCP tools into flows you can
-        publish, run and read back step by step.
-      </p>
-      <div className="landing__actions">
-        <Link className="btn-primary" to="/signup">
-          Create an account <span aria-hidden="true">→</span>
-        </Link>
-        <Link className="landing__link" to="/login">
-          Sign in
-        </Link>
+    <section className="landing__hero" aria-labelledby="landing-title" onPointerMove={trackHero}>
+      <div className="landing__hero-copy">
+        <p className="landing__badge">
+          <span className="landing__badge-dot" /> Visual agent builder · 5 model providers
+        </p>
+        <h1 className="landing__title" id="landing-title">
+          <Words text="Build agents." start={0} />
+          <br />
+          <Words text="Run them as" start={2} />
+          <span className="landing__word" style={{ '--w': 5 } as CSSProperties}>
+            <span className="auth-aside__accent">flows</span>.
+          </span>
+        </h1>
+        <p className="landing__lede">
+          A visual workspace for composing model-backed agents and MCP tools into flows you can
+          publish, run and read back step by step.
+        </p>
+        <div className="landing__actions">
+          <Link className="btn-primary" to="/signup">
+            Create an account <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="landing__link" to="/login">
+            Sign in
+          </Link>
+        </div>
       </div>
-      <div className="auth-diagram landing__diagram landing__diagram--live" aria-hidden="true">
-        <span className="auth-diagram__node auth-diagram__node--start">Input</span>
-        <span className="auth-diagram__link" />
-        <span className="auth-diagram__node">Agent</span>
-        <span className="auth-diagram__link" />
-        <span className="auth-diagram__node">MCP tool</span>
-        <span className="auth-diagram__link" />
-        <span className="auth-diagram__node auth-diagram__node--out">Output</span>
-      </div>
-      <RunPreview />
+      <HeroMock />
       <p className="landing__providers-label">Works with</p>
       <ul className="landing__providers" aria-label="Supported model providers">
         {PROVIDERS.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/** A static illustration of the run panel; the lines appear one by one. */
-function RunPreview() {
-  return (
-    <div className="landing__preview" aria-hidden="true">
-      <div className="landing__preview-bar">
-        <span className="landing__dot" />
-        <span className="landing__dot" />
-        <span className="landing__dot" />
-        <span className="landing__preview-title">Run · example</span>
-        <span className="landing__live">live</span>
-      </div>
-      <ol className="landing__trace">
-        {TRACE.map((line, i) => (
-          <li key={line.label} style={staggerStyle(i)}>
-            <span className="landing__trace-kind">{line.kind}</span>
-            <span className="landing__trace-label">{line.label}</span>
-            <span className="landing__trace-meta">{line.meta}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-export function HowItWorks() {
-  const ref = useReveal<HTMLElement>()
-  return (
-    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="how-title">
-      <p className="eyebrow">How it works</p>
-      <h2 className="landing__h2" id="how-title">
-        From prompt to a published run
-      </h2>
-      <ol className="landing__grid landing__grid--3">
-        {STEPS.map((step, i) => (
-          <li
-            className="landing__card"
-            onPointerMove={trackPointer}
-            key={step.index}
-            style={staggerStyle(i)}
-          >
-            <span className="auth-features__index">{step.index}</span>
-            <h3 className="auth-features__title">{step.title}</h3>
-            <p className="auth-features__body">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
-export function FlowShowcase() {
-  const ref = useReveal<HTMLElement>()
-  return (
-    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="canvas-title">
-      <p className="eyebrow">The canvas</p>
-      <h2 className="landing__h2" id="canvas-title">
-        Four steps, one line
-      </h2>
-      <ul className="landing__grid landing__grid--4">
-        {CANVAS_STEPS.map((step, i) => (
-          <li
-            className="landing__card"
-            onPointerMove={trackPointer}
-            key={step.name}
-            style={staggerStyle(i)}
-          >
-            <h3 className="auth-features__title">{step.name}</h3>
-            <p className="auth-features__body">{step.body}</p>
+          <li key={name} style={staggerStyle(PROVIDERS.indexOf(name))}>
+            {name}
           </li>
         ))}
       </ul>
     </section>
-  )
-}
-
-export function Capabilities() {
-  const ref = useReveal<HTMLElement>()
-  return (
-    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="cap-title">
-      <p className="eyebrow">Built for real use</p>
-      <h2 className="landing__h2" id="cap-title">
-        What you get
-      </h2>
-      <ul className="landing__grid landing__grid--3">
-        {CAPABILITIES.map((item, i) => (
-          <li
-            className="landing__card"
-            onPointerMove={trackPointer}
-            key={item.title}
-            style={staggerStyle(i)}
-          >
-            <h3 className="auth-features__title">{item.title}</h3>
-            <p className="auth-features__body">{item.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-export function FinalCta() {
-  const ref = useReveal<HTMLElement>()
-  return (
-    <section
-      ref={ref}
-      className="landing__reveal landing__section landing__final"
-      aria-labelledby="cta-title"
-    >
-      <h2 className="landing__h2" id="cta-title">
-        Start with one agent
-      </h2>
-      <p className="landing__lede">Create a workspace, add a model key and run your first flow.</p>
-      <div className="landing__actions">
-        <Link className="btn-primary" to="/signup">
-          Create an account <span aria-hidden="true">→</span>
-        </Link>
-        <Link className="landing__link" to="/login">
-          Sign in
-        </Link>
-      </div>
-    </section>
-  )
-}
-
-export function LandingFooter() {
-  return (
-    <footer className="auth__foot">
-      Pre-release · v0 — <a href="https://design.strataix.in/">building in the open</a>
-    </footer>
   )
 }
