@@ -621,3 +621,39 @@ html:has(.landing) {
     opacity: 1;
   }
 }
+
+/* Diagram nodes pulse when a dot arrives (timings follow the dot animations). */
+@keyframes ref-arrive {
+  0%,
+  78%,
+  100% {
+    border-color: var(--sx-line-2);
+    box-shadow: none;
+  }
+
+  90% {
+    border-color: var(--sx-blue);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--sx-blue) 18%, transparent);
+  }
+}
+
+.landing__flow > .landing__fnode--accent {
+  animation: ref-arrive 1.2s ease-out 0.12s infinite;
+}
+
+.landing__flow > .landing__fnode:nth-child(5) {
+  animation: ref-arrive 1.2s ease-out 0.52s infinite;
+}
+
+.landing__flow > .landing__fnode:nth-child(7) {
+  animation: ref-arrive 2.2s ease-out 0.22s infinite;
+}
+
+/* Result dots leave a moment after the request arrives. */
+.landing__flow > .landing__wire:nth-child(4) .landing__lane i {
+  animation-delay: 0.4s;
+}
+
+.landing__flow > .landing__wire:nth-child(4) .landing__lane i + i {
+  animation-delay: 1.6s;
+}

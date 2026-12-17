@@ -16,7 +16,8 @@ export function useReveal<T extends HTMLElement>() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          // Sections already scrolled past (e.g. after a #hash jump) are shown without waiting.
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             entry.target.classList.add('is-visible')
             observer.unobserve(entry.target)
           }

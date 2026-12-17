@@ -223,3 +223,26 @@
 .landing .auth__vignette {
   z-index: 0;
 }
+
+/* Trace rows light up in step with the canvas nodes (same cycle and delays). */
+@keyframes trace-run {
+  0%,
+  100% {
+    background: transparent;
+  }
+
+  6%,
+  26% {
+    background: color-mix(in srgb, var(--sx-blue) 10%, transparent);
+  }
+
+  34% {
+    background: transparent;
+  }
+}
+
+.landing__trace li {
+  animation:
+    landing-rise 0.5s var(--sx-ease) calc(1.3s + var(--i, 0) * 0.45s) both,
+    trace-run 7s ease-in-out calc(1.6s + var(--i, 0) * 1.4s) infinite;
+}

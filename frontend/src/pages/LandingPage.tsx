@@ -9,8 +9,10 @@ import {
   Workspaces,
 } from '../components/landing/LandingBlocks'
 import { Hero, LandingHeader, ScrollProgress } from '../components/landing/LandingSections'
+import { useHashScroll } from '../lib/useHashScroll'
 
 export default function LandingPage() {
+  useHashScroll()
   return (
     <div className="landing">
       <IntroSplash />

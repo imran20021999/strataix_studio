@@ -41,4 +41,32 @@ describe('useReveal', () => {
     expect(box).toHaveClass('is-visible')
     expect(unobserve).toHaveBeenCalledWith(box)
   })
+
+  it('also shows sections that are already scrolled past', () => {
+    let callback: IntersectionObserverCallback = () => {}
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          callback = cb
+        }
+        observe = vi.fn()
+        unobserve = vi.fn()
+        disconnect = vi.fn()
+      },
+    )
+    const { getByTestId } = render(<Box />)
+    const box = getByTestId('box')
+    callback(
+      [
+        {
+          isIntersecting: false,
+          target: box,
+          boundingClientRect: { top: -400 },
+        } as unknown as IntersectionObserverEntry,
+      ],
+      {} as IntersectionObserver,
+    )
+    expect(box).toHaveClass('is-visible')
+  })
 })

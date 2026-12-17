@@ -22,6 +22,13 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-17 18:30 IST — Landing page: motion sync and hash scroll fix
+
+- **Type:** feature / bug fix (frontend)
+- **Summary:** Hero run-trace rows now highlight in step with the canvas nodes (same 7 s cycle and delays). In the "One canvas" diagram the worker, models/tools and run-trace nodes pulse as the travelling dots arrive, and result dots leave just after the request arrives. Opening the page with a `#section` hash now scrolls to that section on first load (`useHashScroll`), and sections already scrolled past are shown instead of staying hidden (`useReveal`). Reduced-motion rules already cover the new animations.
+- **Files:** `frontend/src/lib/{useHashScroll.ts,useReveal.ts}` (+tests), `frontend/src/pages/LandingPage.tsx` (+test), `frontend/src/styles/{landing-canvas,landing-ref}.css`.
+- **Verification:** see deploy line.
+
 ## 2026-12-17 17:30 IST — Hero blue light restored, as on the reference
 
 - **Type:** styling

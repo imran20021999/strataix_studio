@@ -1,15 +1,15 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { User } from '../api/types'
 import { AuthProvider } from '../auth/AuthContext'
 import { RootPage } from '../router'
 
-function renderAt(user: User | null) {
+function renderAt(user: User | null, path = '/') {
   return render(
     <AuthProvider initialUser={user}>
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/" element={<RootPage />} />
           <Route path="/studio" element={<div>Studio home</div>} />
@@ -58,6 +58,14 @@ describe('LandingPage', () => {
     renderAt(null)
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe('Build agents. Run them as flows.')
+  })
+
+  it('scrolls to the section named in the URL hash on load', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    renderAt(null, '/#faq')
+    await waitFor(() => expect(scroll).toHaveBeenCalled())
+    expect(scroll.mock.instances[0]).toBe(document.getElementById('faq'))
   })
 
   it('lists the supported model providers', () => {
