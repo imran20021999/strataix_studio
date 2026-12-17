@@ -1,7 +1,14 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { useReveal } from '../../lib/useReveal'
 import { useTheme } from '../../theme/useTheme'
 import { MoonIcon, SunIcon } from '../ui/icons'
 import { CANVAS_STEPS, CAPABILITIES, STEPS } from './content'
+
+/** Delay step for a card's entrance, as a CSS custom property. */
+function staggerStyle(index: number): CSSProperties {
+  return { '--i': index } as CSSProperties
+}
 
 export function LandingHeader() {
   const { theme, toggle } = useTheme()
@@ -40,6 +47,7 @@ export function LandingHeader() {
 export function Hero() {
   return (
     <section className="landing__hero" aria-labelledby="landing-title">
+      <div className="landing__orb" aria-hidden="true" />
       <p className="eyebrow">Strataix AI Studio</p>
       <h1 className="landing__title" id="landing-title">
         Build agents.
@@ -58,7 +66,7 @@ export function Hero() {
           Sign in
         </Link>
       </div>
-      <div className="auth-diagram landing__diagram" aria-hidden="true">
+      <div className="auth-diagram landing__diagram landing__diagram--live" aria-hidden="true">
         <span className="auth-diagram__node auth-diagram__node--start">Input</span>
         <span className="auth-diagram__link" />
         <span className="auth-diagram__node">Agent</span>
@@ -72,15 +80,16 @@ export function Hero() {
 }
 
 export function HowItWorks() {
+  const ref = useReveal<HTMLElement>()
   return (
-    <section className="landing__section" aria-labelledby="how-title">
+    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="how-title">
       <p className="eyebrow">How it works</p>
       <h2 className="landing__h2" id="how-title">
         From prompt to a published run
       </h2>
       <ol className="landing__grid landing__grid--3">
-        {STEPS.map((step) => (
-          <li className="landing__card" key={step.index}>
+        {STEPS.map((step, i) => (
+          <li className="landing__card" key={step.index} style={staggerStyle(i)}>
             <span className="auth-features__index">{step.index}</span>
             <h3 className="auth-features__title">{step.title}</h3>
             <p className="auth-features__body">{step.body}</p>
@@ -92,15 +101,16 @@ export function HowItWorks() {
 }
 
 export function FlowShowcase() {
+  const ref = useReveal<HTMLElement>()
   return (
-    <section className="landing__section" aria-labelledby="canvas-title">
+    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="canvas-title">
       <p className="eyebrow">The canvas</p>
       <h2 className="landing__h2" id="canvas-title">
         Four steps, one line
       </h2>
       <ul className="landing__grid landing__grid--4">
-        {CANVAS_STEPS.map((step) => (
-          <li className="landing__card" key={step.name}>
+        {CANVAS_STEPS.map((step, i) => (
+          <li className="landing__card" key={step.name} style={staggerStyle(i)}>
             <h3 className="auth-features__title">{step.name}</h3>
             <p className="auth-features__body">{step.body}</p>
           </li>
@@ -111,15 +121,16 @@ export function FlowShowcase() {
 }
 
 export function Capabilities() {
+  const ref = useReveal<HTMLElement>()
   return (
-    <section className="landing__section" aria-labelledby="cap-title">
+    <section ref={ref} className="landing__reveal landing__section" aria-labelledby="cap-title">
       <p className="eyebrow">Built for real use</p>
       <h2 className="landing__h2" id="cap-title">
         What you get
       </h2>
       <ul className="landing__grid landing__grid--3">
-        {CAPABILITIES.map((item) => (
-          <li className="landing__card" key={item.title}>
+        {CAPABILITIES.map((item, i) => (
+          <li className="landing__card" key={item.title} style={staggerStyle(i)}>
             <h3 className="auth-features__title">{item.title}</h3>
             <p className="auth-features__body">{item.body}</p>
           </li>
@@ -130,8 +141,13 @@ export function Capabilities() {
 }
 
 export function FinalCta() {
+  const ref = useReveal<HTMLElement>()
   return (
-    <section className="landing__section landing__final" aria-labelledby="cta-title">
+    <section
+      ref={ref}
+      className="landing__reveal landing__section landing__final"
+      aria-labelledby="cta-title"
+    >
       <h2 className="landing__h2" id="cta-title">
         Start with one agent
       </h2>

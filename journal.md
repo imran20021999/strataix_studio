@@ -22,6 +22,13 @@ The journal starts on 2026-11-27. Work earlier that day is summarized below as m
 
 ---
 
+## 2026-12-17 11:00 IST — Landing page motion and animation
+
+- **Type:** feature (frontend, styling)
+- **Summary:** The public landing page now has staged hero entrance, a drifting gradient orb, a shimmering accent word, a flow diagram that draws in with a dot travelling along each link, scroll-triggered section and staggered card reveals, and hover lift/glow on cards and buttons. All motion is switched off under `prefers-reduced-motion`; content stays visible if `IntersectionObserver` is missing. Colours use `--sx-*` tokens only, so both themes work.
+- **Files:** `frontend/src/lib/useReveal.ts` (+test), `frontend/src/styles/landing-motion.css`, `frontend/src/components/landing/LandingSections.tsx`, `frontend/src/main.tsx`.
+- **Verification:** web tests 181 passed, typecheck and lint clean (two Biome warnings for `!important` in the reduced-motion block, intentional).
+
 ## 2026-12-16 21:30 IST — Milestone 11 deployed and checked
 - **Type:** deploy
 - **Summary:** `npm run deploy:all` (api 2, worker 2, web rebuilt; no migration). Live check with temporary

@@ -1,0 +1,262 @@
+/* Landing page motion. Everything here is switched off by prefers-reduced-motion. */
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes landing-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(24px, 18px, 0) scale(1.06);
+  }
+}
+
+@keyframes landing-flow {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    left: calc(100% - 4px);
+    opacity: 0;
+  }
+}
+
+@keyframes landing-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes landing-line-in {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.landing__hero {
+  position: relative;
+}
+
+.landing__orb {
+  position: absolute;
+  top: calc(var(--sx-space-8) * -1);
+  right: -6%;
+  z-index: -1;
+  width: min(440px, 60vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--sx-blue) 28%, transparent),
+    color-mix(in srgb, var(--sx-violet) 16%, transparent) 55%,
+    transparent 72%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  animation: landing-drift 14s var(--sx-ease) infinite;
+}
+
+.landing__hero > :not(.landing__orb) {
+  animation: landing-rise 0.7s var(--sx-ease) both;
+}
+
+.landing__hero > .eyebrow {
+  animation-delay: 0.05s;
+}
+
+.landing__hero > .landing__title {
+  animation-delay: 0.15s;
+}
+
+.landing__hero > .landing__lede {
+  animation-delay: 0.28s;
+}
+
+.landing__hero > .landing__actions {
+  animation-delay: 0.4s;
+}
+
+.landing__hero > .landing__diagram {
+  animation-delay: 0.52s;
+}
+
+.landing__title .auth-aside__accent {
+  background: linear-gradient(
+    100deg,
+    var(--sx-blue-text),
+    var(--sx-violet-text),
+    var(--sx-blue-text)
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: landing-shimmer 6s linear infinite;
+}
+
+@keyframes landing-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.landing__diagram--live .auth-diagram__node {
+  animation: landing-node-in 0.5s var(--sx-ease) both;
+}
+
+.landing__diagram--live .auth-diagram__link {
+  transform-origin: left center;
+  animation: landing-line-in 0.5s var(--sx-ease) both;
+}
+
+.landing__diagram--live > :nth-child(1) {
+  animation-delay: 0.7s;
+}
+
+.landing__diagram--live > :nth-child(2) {
+  animation-delay: 0.85s;
+}
+
+.landing__diagram--live > :nth-child(3) {
+  animation-delay: 1s;
+}
+
+.landing__diagram--live > :nth-child(4) {
+  animation-delay: 1.15s;
+}
+
+.landing__diagram--live > :nth-child(5) {
+  animation-delay: 1.3s;
+}
+
+.landing__diagram--live > :nth-child(6) {
+  animation-delay: 1.45s;
+}
+
+.landing__diagram--live > :nth-child(7) {
+  animation-delay: 1.6s;
+}
+
+/* A dot runs along each link, as data moves between steps. */
+.landing__diagram--live .auth-diagram__link::after {
+  right: auto;
+  left: 0;
+  animation: landing-flow 2.4s var(--sx-ease) 2s infinite;
+}
+
+.landing__reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--sx-ease),
+    transform 0.7s var(--sx-ease);
+}
+
+.landing__reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.landing__reveal .landing__card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--sx-ease),
+    transform 0.6s var(--sx-ease),
+    border-color var(--sx-transition),
+    box-shadow 0.3s var(--sx-ease);
+  transition-delay: calc(var(--i, 0) * 80ms + 120ms), calc(var(--i, 0) * 80ms + 120ms), 0s, 0s;
+}
+
+.landing__reveal.is-visible .landing__card {
+  opacity: 1;
+  transform: none;
+}
+
+.landing__reveal.is-visible .landing__card:hover {
+  border-color: color-mix(in srgb, var(--sx-blue) 45%, var(--sx-line));
+  box-shadow:
+    var(--sx-shadow-2),
+    0 0 0 1px color-mix(in srgb, var(--sx-blue) 18%, transparent);
+  transform: translateY(-4px);
+  transition-delay: 0s;
+}
+
+.landing .btn-primary {
+  transition:
+    transform var(--sx-transition),
+    box-shadow 0.3s var(--sx-ease),
+    background var(--sx-transition);
+}
+
+.landing .btn-primary:hover {
+  box-shadow: var(--sx-glow);
+  transform: translateY(-1px);
+}
+
+.landing .btn-primary > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.25s var(--sx-ease);
+}
+
+.landing .btn-primary:hover > span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+.landing__link {
+  transition: color var(--sx-transition);
+}
+
+.landing__top {
+  animation: landing-rise 0.6s var(--sx-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .landing__reveal,
+  .landing__reveal .landing__card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing__title .auth-aside__accent {
+    -webkit-text-fill-color: currentcolor;
+    background: none;
+    color: var(--sx-blue-text);
+  }
+}
